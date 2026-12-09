@@ -9,4 +9,8 @@ engine = create_engine(os.environ["DATABASE_URL"])
 class Base(DeclarativeBase):
     pass
 
+def get_db():
+    with Session(engine) as session:
+        yield session
+
 # TODO: fungsi get_db() yang membuka Session(engine) dan yield
